@@ -75,17 +75,13 @@ dialog.addEventListener("close", () => document.querySelector("#media-view").rep
 document.querySelector("#brief").addEventListener("submit", (event) => {
   event.preventDefault();
   const data = new FormData(event.currentTarget);
-  const fields = [
-    "Impact Intelligent — Fiche chantier",
+  const message = [
+    "Bonjour Impact Intelligent, voici ma demande :",
     "Lot à poser : " + data.get("project").trim(),
     "Commune : " + data.get("location").trim(),
     "Créneau souhaité : " + (data.get("timing").trim() || "À définir")
-  ];
-  const url = URL.createObjectURL(new Blob([fields.join("\r\n")], { type: "text/plain;charset=utf-8" }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "impact-intelligent-fiche-chantier.txt";
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  document.querySelector("#brief-status").textContent = "Le téléchargement du récapitulatif a été lancé.";
+  ].join("\n");
+  const url = "https://wa.me/33780275780?text=" + encodeURIComponent(message);
+  window.location.href = url;
+  document.querySelector("#brief-status").textContent = "WhatsApp s’ouvre avec votre demande. Il ne reste qu’à appuyer sur Envoyer.";
 });
